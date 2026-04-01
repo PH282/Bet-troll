@@ -74,45 +74,48 @@ function entrar(){
  document.getElementById('login').style.display = "none";
 }
 
-function apostar(){
- saldo -= 100;
- atualizarSaldo();
- const resultados = [
-   "Você perdeu 😭",
-   "Ganhou R$200 😎",
-   "Aposta anulada",
-   "VAR cancelou"
- ];
- document.getElementById('resultado1').innerText = resultados[Math.floor(Math.random()*4)];
-}
+// ROULETA
+function girarRoleta(){
+ if(saldo < 50){
+   alert("Saldo insuficiente");
+   return;
+ }
 
-function apostarCrush(){
  saldo -= 50;
  atualizarSaldo();
- const resultados = [
-   "Visualizou e sumiu",
-   "Resposta em 3 dias",
-   "Bloqueado",
-   "Respondeu com 'kk'"
- ];
- document.getElementById('resultado2').innerText = resultados[Math.floor(Math.random()*4)];
-}
 
-function apostarClima(){
- saldo -= 30;
- atualizarSaldo();
- const resultados = [
-   "Chuva de boletos",
-   "Sol forte",
-   "Clima indefinido",
-   "Temporal emocional"
- ];
- document.getElementById('resultado3').innerText = resultados[Math.floor(Math.random()*4)];
-}
+ const numeros = [];
+ for(let i=1;i<=100;i++){
+   numeros.push(i);
+ }
 
-function depositar(){
- saldo += 500;
+ const resultado = numeros[Math.floor(Math.random()*numeros.length)];
+ 
+ let cor = "Branco";
+ let corStyle = "white";
+
+ if(resultado <= 50){
+   cor = "Preto";
+   corStyle = "black";
+ }else if(resultado <= 80){
+   cor = "Vermelho";
+   corStyle = "red";
+ }
+
+ document.getElementById("roletaResultado").innerText = resultado + " - " + cor;
+ document.getElementById("roletaResultado").style.color = corStyle;
+
+ // ganhos
+ if(cor === "Branco"){
+   saldo += 300;
+ }
+
  atualizarSaldo();
 }
-</script></body>
+</script><div class="container"><div class="card">
+<h2>🎰 Roleta BetTroll</h2>
+<p>Custa R$50 para girar</p>
+<button onclick="girarRoleta()">Girar Roleta</button>
+<div class="resultado" id="roletaResultado"></div>
+</div></div></body>
 </html>
